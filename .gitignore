@@ -1,0 +1,3 @@
+bruno-collection/environments/*.bru
+.env
+*.secret
