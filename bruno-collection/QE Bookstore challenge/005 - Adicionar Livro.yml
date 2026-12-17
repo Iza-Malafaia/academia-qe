@@ -13,7 +13,7 @@ http:
         "userId": "{{userId}}",
         "collectionOfIsbns": [
           {
-            "isbn": "9781449325862"
+            "isbn": "9781449331818"
           }
         ]
       }
@@ -29,7 +29,7 @@ runtime:
           const body = res.getBody();
           expect(res.getStatus()).to.equal(201);
           expect(body).to.have.property("books").that.is.an("array").and.is.not.empty;
-          expect(body.books[0]).to.have.property("isbn", "9781449325862");
+          expect(body.books[0]).to.have.property("isbn", "9781449331818");
         });
 
 settings:

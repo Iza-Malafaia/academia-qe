@@ -1,0 +1,30 @@
+info:
+  name: 006 - Consultar Usuario
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{base_url}}/Account/v1/User/{{userId}}"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Desafio 006 - Status 200 e dados do usuario com livros", function () {
+          const body = res.getBody();
+          expect(res.getStatus()).to.equal(200);
+          expect(body).to.have.property("userId", bru.getGlobalEnvVar("userId"));
+          expect(body).to.have.property("username", bru.getGlobalEnvVar("userName_01"));
+          expect(body).to.have.property("books").that.is.an("array").and.is.not.empty;
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
