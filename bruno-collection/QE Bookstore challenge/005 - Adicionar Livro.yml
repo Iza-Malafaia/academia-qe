@@ -1,7 +1,7 @@
 info:
   name: 005 - Adicionar Livro
   type: http
-  seq: 5
+  seq: 9
 
 http:
   method: POST
@@ -13,7 +13,7 @@ http:
         "userId": "{{userId}}",
         "collectionOfIsbns": [
           {
-            "isbn": "9781449331818"
+            "isbn": "9781449331808"
           }
         ]
       }

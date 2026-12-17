@@ -7,6 +7,16 @@ Funcionalidade: Autorização de Usuário
 
   Cenário: Confirmar autorização de usuário com credenciais e token válidos
     Dado que possuo um usuário cadastrado e um token gerado anteriormente
-    Quando eu envio uma requisição POST para "{{base_url}}/Account/v1/Authorized" com "userName" e "password" válidos
+    Quando eu envio uma requisição POST para "{{base_url}}/Account/v1/Authorized" com "userName" e "password" válidos e o Bearer Token
     Então o status de resposta deve ser 200
     E o corpo da resposta deve ser igual a "true"
+
+  Cenário-b: Tentar validar autorização sem enviar token
+    Dado que não envio o cabeçalho de autenticação Bearer Token
+    Quando eu envio uma requisição POST para "{{base_url}}/Account/v1/Authorized" com "userName" e "password" válidos
+    Então o status de resposta deve ser 401
+
+  Cenário-c: Tentar validar autorização para usuário inexistente
+    Dado que estou autenticado com um Bearer Token válido
+    Quando eu envio uma requisição POST para "{{base_url}}/Account/v1/Authorized" com um "userName" inexistente
+    Então o status de resposta deve ser 404

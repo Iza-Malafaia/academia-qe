@@ -10,3 +10,8 @@ Funcionalidade: Adição de Livro à Coleção
     Quando eu envio uma requisição POST para "{{base_url}}/BookStore/v1/Books" com meu "userId" e um "isbn" válido do catálogo
     Então o status de resposta deve ser 201
     E o corpo da resposta deve conter a lista "books" com o "isbn" adicionado
+
+  Cenáriob: Tentar adicionar um livro sem enviar token de autenticação
+    Dado que não envio o cabeçalho de autenticação Bearer Token
+    Quando eu envio uma requisição POST para "{{base_url}}/BookStore/v1/Books" com meu "userId" e um "isbn" válido
+    Então o status de resposta deve ser 401

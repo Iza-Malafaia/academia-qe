@@ -1,7 +1,7 @@
 info:
   name: 007 - Consultar Livro por ISBN
   type: http
-  seq: 8
+  seq: 13
 
 http:
   method: GET

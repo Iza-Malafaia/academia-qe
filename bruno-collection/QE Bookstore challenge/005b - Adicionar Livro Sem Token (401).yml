@@ -1,0 +1,35 @@
+info:
+  name: 005b - Adicionar Livro Sem Token (401)
+  type: http
+  seq: 10
+
+http:
+  method: POST
+  url: "{{base_url}}/BookStore/v1/Books"
+  body:
+    type: json
+    data: |-
+      {
+        "userId": "{{userId}}",
+        "collectionOfIsbns": [
+          {
+            "isbn": "9781449325862"
+          }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Desafio 005b - Status 401 sem Bearer Token", function () {
+          expect(res.getStatus()).to.equal(401);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

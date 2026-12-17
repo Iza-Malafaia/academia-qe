@@ -1,7 +1,7 @@
 info:
   name: 002b - Cadastro Usuario Existente (406)
   type: http
-  seq: 7
+  seq: 3
 
 http:
   method: POST

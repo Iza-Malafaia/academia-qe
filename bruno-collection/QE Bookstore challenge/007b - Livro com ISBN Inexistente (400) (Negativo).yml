@@ -1,7 +1,7 @@
 info:
   name: 007b - Livro com ISBN Inexistente (400) (Negativo)
   type: http
-  seq: 9
+  seq: 14
 
 http:
   method: GET

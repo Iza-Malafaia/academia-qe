@@ -1,0 +1,30 @@
+info:
+  name: 003b - Gerar Token Sem Corpo (400)
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{base_url}}/Account/v1/GenerateToken"
+  body:
+    type: json
+    data: "{}"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Desafio 003b - Status 400 para corpo ausente ou incompleto", function () {
+          const body = res.getBody();
+          expect(res.getStatus()).to.equal(400);
+          expect(body).to.have.property("code");
+          expect(body).to.have.property("message");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

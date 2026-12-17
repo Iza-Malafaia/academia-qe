@@ -1,0 +1,33 @@
+info:
+  name: 004c - Autorizacao Usuario Inexistente (404)
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: "{{base_url}}/Account/v1/Authorized"
+  body:
+    type: json
+    data: |-
+      {
+        "userName": "usuario_inexistente_9999",
+        "password": "{{password}}"
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Desafio 004c - Status 404 para usuario inexistente", function () {
+          expect(res.getStatus()).to.equal(404);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

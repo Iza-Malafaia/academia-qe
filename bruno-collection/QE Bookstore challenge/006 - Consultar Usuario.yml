@@ -1,7 +1,7 @@
 info:
   name: 006 - Consultar Usuario
   type: http
-  seq: 6
+  seq: 11
 
 http:
   method: GET

@@ -1,0 +1,24 @@
+info:
+  name: 006b - Consultar Usuario Sem Token (401)
+  type: http
+  seq: 12
+
+http:
+  method: GET
+  url: "{{base_url}}/Account/v1/User/{{userId}}"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Desafio 006b - Status 401 sem Bearer Token", function () {
+          expect(res.getStatus()).to.equal(401);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
