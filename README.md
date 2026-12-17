@@ -11,3 +11,5 @@ Repositório com a collection do Bruno API Client, cenários BDD (`.feature`) e 
 | **001** - Catálogo Público | `GET /BookStore/v1/Books` | Produção | `200` | `PASS` | [Print](./evidencias/desafio-001/evidencia-001.png) | Retornou 8 livros com `isbn`, `title` e `author` válidos sem autenticação. |
 
 | **002** - Cadastro de Usuário | `POST /Account/v1/User` | Produção | `201` | `PASS` | [Print](./evidencias/desafio-002/evidencia-002.png) | Usuário criado com sucesso e `userID` salvo automaticamente na variável `userId`. |
+
+| **003** - Gerar Token | `POST /Account/v1/GenerateToken` | Produção | `200` | `PASS` | [Print](./evidencias/desafio-003/evidencia-003.png) | Token JWT gerado com sucesso e salvo automaticamente na variável global `token`. |
