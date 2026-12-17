@@ -1,0 +1,40 @@
+info:
+  name: 005 - Adicionar Livro
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{base_url}}/BookStore/v1/Books"
+  body:
+    type: json
+    data: |-
+      {
+        "userId": "{{userId}}",
+        "collectionOfIsbns": [
+          {
+            "isbn": "9781449325862"
+          }
+        ]
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Desafio 005 - Status 201 e livro adicionado", function () {
+          const body = res.getBody();
+          expect(res.getStatus()).to.equal(201);
+          expect(body).to.have.property("books").that.is.an("array").and.is.not.empty;
+          expect(body.books[0]).to.have.property("isbn", "9781449325862");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
