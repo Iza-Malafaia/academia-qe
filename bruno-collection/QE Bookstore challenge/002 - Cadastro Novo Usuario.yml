@@ -1,0 +1,40 @@
+info:
+  name: 002 - Cadastro Novo Usuario
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{base_url}}/Account/v1/User"
+  body:
+    type: json
+    data: |-
+      {
+        "userName": "{{userName_01}}",
+        "password": "{{password}}"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Desafio 002 - Status 201 e criacao do usuario", function () {
+          const body = res.getBody();
+          expect(res.getStatus()).to.equal(201);
+          expect(body).to.have.property("userID");
+          expect(body).to.have.property("username", bru.getGlobalEnvVar("userName_01"));
+          expect(body).to.have.property("books").that.is.an("array");
+
+         
+          if (body.userID) {
+            bru.setGlobalEnvVar("userId", body.userID);
+          }
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
