@@ -1,0 +1,31 @@
+info:
+  name: 002b - Cadastro Usuario Existente (406)
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{base_url}}/Account/v1/User"
+  body:
+    type: json
+    data: |-
+      {
+        "userName": "{{userName_01}}",
+        "password": "{{password}}"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Desafio 002b - Status 406 para usuario ja existente", function () {
+          expect(res.getStatus()).to.equal(406);
+        })
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

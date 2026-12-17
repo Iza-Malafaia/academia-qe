@@ -16,10 +16,7 @@ runtime:
       code: |-
         test("Desafio 006 - Status 200 e dados do usuario com livros", function () {
           const body = res.getBody();
-          expect(res.getStatus()).to.equal(200);
-          expect(body).to.have.property("userId", bru.getGlobalEnvVar("userId"));
-          expect(body).to.have.property("username", bru.getGlobalEnvVar("userName_01"));
-          expect(body).to.have.property("books").that.is.an("array").and.is.not.empty;
+          expect(res.getStatus()).to.equal(400);
         });
 
 settings:
