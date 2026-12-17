@@ -1,0 +1,32 @@
+info:
+  name: 007 - Consultar Livro por ISBN
+  type: http
+  seq: 8
+
+http:
+  method: GET
+  url: "{{base_url}}/BookStore/v1/Book?ISBN=9781449325862"
+  params:
+    - name: ISBN
+      value: "9781449325862"
+      type: query
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Desafio 007 - Status 200 e detalhes do livro", function () {
+          const body = res.getBody();
+          expect(res.getStatus()).to.equal(200);
+          expect(body).to.be.an("object");
+          expect(body).to.have.property("isbn", "9781449325862");
+          expect(body).to.include.all.keys("title", "author", "publisher", "pages");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
