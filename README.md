@@ -13,3 +13,5 @@ Repositório com a collection do Bruno API Client, cenários BDD (`.feature`) e 
 | **002** - Cadastro de Usuário | `POST /Account/v1/User` | Produção | `201` | `PASS` | [Print](./evidencias/desafio-002/evidencia-002.png) | Usuário criado com sucesso e `userID` salvo automaticamente na variável `userId`. |
 
 | **003** - Gerar Token | `POST /Account/v1/GenerateToken` | Produção | `200` | `PASS` | [Print](./evidencias/desafio-003/evidencia-003.png) | Token JWT gerado com sucesso e salvo automaticamente na variável global `token`. |
+
+| **004** - Validar Autorização | `POST /Account/v1/Authorized` | Produção | `200` | `PASS` | [Print](./evidencias/desafio-004/evidencia-004.png) | API confirmou que o usuário está autorizado retornando `true`. |
