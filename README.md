@@ -15,6 +15,11 @@ Repositório com a coleção do Bruno API Client, cenários BDD (`.feature`) e e
 
 ---
 
+## Vídeo de Demonstração
+
+Assista à demonstração da execução dos testes da API no YouTube:
+- [Assistir vídeo de apresentação dos testes (QE Bookstore API)](https://youtu.be/p4fhkxEhN48?is=pNuaL36icRGXc92Z)
+
 ## Resumo de Execução
 
 ### Desafio 001 — Catálogo Público
