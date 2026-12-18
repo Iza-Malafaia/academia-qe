@@ -1,0 +1,26 @@
+info:
+  name: Bonus - Etapa 1 - Colecao A
+  type: http
+  seq: 25
+
+http:
+  method: POST
+  url: "{{base_url}}/BookStore/v1/Books"
+  body:
+    type: json
+    data: |-
+      {
+        "userId": "{{userId_A}}",
+        "collectionOfIsbns": [
+          { "isbn": "9781449325862" },
+          { "isbn": "9781449331818" }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

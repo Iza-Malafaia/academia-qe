@@ -1,0 +1,35 @@
+info:
+  name: 007d - Senha sem numero
+  type: http
+  seq: 17
+
+http:
+  method: POST
+  url: "{{base_url}}/Account/v1/User"
+  body:
+    type: json
+    data: |-
+      {
+        "userName": "aluno_fraco_04",
+        "password": "senha@ab"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Desafio 007 - Status 400 e campos code e message", function() {
+          expect(res.getStatus()).to.equal(400);
+
+          const body = res.getBody();
+          expect(body).to.have.property("code");
+          expect(body).to.have.property("message");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

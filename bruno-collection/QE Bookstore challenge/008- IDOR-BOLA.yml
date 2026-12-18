@@ -1,0 +1,16 @@
+info:
+  name: 008- IDOR/BOLA
+  type: http
+  seq: 18
+
+http:
+  method: POST
+  url: "{{base_url}}/Account/v1/User"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

@@ -10,8 +10,8 @@ http:
     type: json
     data: |-
       {
-        "userName": "{{userName_01}}",
-        "password": "{{password}}"
+        "userName": "userName_A",
+        "password": "Teste@12345"
       }
   auth: inherit
 

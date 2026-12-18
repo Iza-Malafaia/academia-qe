@@ -1,0 +1,25 @@
+info:
+  name: Bonus - Etapa 3 - PUT A
+  type: http
+  seq: 27
+
+http:
+  method: PUT
+  url: "{{base_url}}/BookStore/v1/Books/9781449325862"
+  body:
+    type: json
+    data: |-
+      {
+        "userId": "{{userId_A}}",
+        "isbn": "9781491904244"
+      }
+  auth:
+    type: bearer
+    token: "{{token_A}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

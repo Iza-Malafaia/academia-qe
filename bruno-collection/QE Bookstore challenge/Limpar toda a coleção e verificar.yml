@@ -1,0 +1,22 @@
+info:
+  name: Limpar toda a coleção e verificar
+  type: http
+  seq: 29
+
+http:
+  method: DELETE
+  url: "{{base_url}}/BookStore/v1/Books?UserId={{userId_A}}"
+  params:
+    - name: UserId
+      value: "{{userId_A}}"
+      type: query
+  auth:
+    type: bearer
+    token: "{{token_A}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

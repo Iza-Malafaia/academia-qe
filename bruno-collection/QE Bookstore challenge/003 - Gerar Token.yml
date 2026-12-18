@@ -8,12 +8,7 @@ http:
   url: "{{base_url}}/Account/v1/GenerateToken"
   body:
     type: json
-    data: |-
-      {
-        "userName": "{{userName_01}}",
-        "password": "{{password}}"
-      }
-  auth: inherit
+    data: '{"userName": "{{userName_A}}", "password": "Teste@12345"}'
 
 runtime:
   scripts:

@@ -5,17 +5,13 @@ info:
 
 http:
   method: POST
-  url: "{{base_url}}/BookStore/v1/Books"
+  url: "{{base_url}}/Account/v1/Authorized"
   body:
     type: json
     data: |-
       {
-        "userId": "{{userId}}",
-        "collectionOfIsbns": [
-          {
-            "isbn": "9781449325862"
-          }
-        ]
+        "userName": "teste",
+        "password": "{{password}}"
       }
   auth: inherit
 

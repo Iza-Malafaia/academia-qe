@@ -1,0 +1,23 @@
+info:
+  name: 007a - Senha menos de 8 caracteres
+  type: http
+  seq: 14
+
+http:
+  method: POST
+  url: "{{base_url}}/Account/v1/User"
+  body:
+    type: json
+    data: |
+      {
+        "userName": "aluno_fraco_01",
+        "password": "abc123"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

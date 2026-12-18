@@ -1,0 +1,26 @@
+info:
+  name: 008b
+  type: http
+  seq: 20
+
+http:
+  method: DELETE
+  url: "{{base_url}}/Account/v1/User/{{userId_B}}"
+  auth:
+    type: bearer
+    token: "{{token_A}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Desafio 008b - IDOR DELETE bloqueado (401)", function () {
+          expect(res.getStatus()).to.equal(401);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

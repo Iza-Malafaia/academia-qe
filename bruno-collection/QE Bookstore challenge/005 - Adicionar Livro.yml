@@ -4,8 +4,8 @@ info:
   seq: 9
 
 http:
-  method: POST
-  url: "{{base_url}}/BookStore/v1/Books"
+  method: GET
+  url: "{{base_url}}/Account/v1/User/{{userId}}."
   body:
     type: json
     data: |-
@@ -19,7 +19,7 @@ http:
       }
   auth:
     type: bearer
-    token: "{{token}}"
+    token: ""
 
 runtime:
   scripts:

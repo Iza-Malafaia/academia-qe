@@ -1,0 +1,23 @@
+info:
+  name: Bonus - Etapa 4 - DELETE 1 Livro
+  type: http
+  seq: 28
+
+http:
+  method: DELETE
+  url: "{{base_url}}/BookStore/v1/Book"
+  body:
+    type: json
+    data: |-
+      {
+        "isbn": "9781449331818",
+        "userId": "{{userId_A}}"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
